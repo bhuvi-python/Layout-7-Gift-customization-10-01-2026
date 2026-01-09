@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Order Summary</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400&family=Crimson+Text&display=swap" rel="stylesheet">
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#fff;
+  padding:40px 20px;
+}
+
+/* ===== PRODUCT CARD ===== */
+.product-card{
+  max-width:1158px;
+  margin:0 auto 40px;
+  border:1px solid rgba(0,0,0,0.48);
+  display:flex;
+  align-items:center;
+  padding:20px;
+  gap:30px;
+}
+
+.product-card img{
+  width:145px;
+  height:193px;
+  object-fit:cover;
+  border-radius:5px;
+}
+
+.product-name{
+  flex:1;
+  font-size:24px;
+  color:#000;
+}
+
+.product-date{
+  font-size:24px;
+  color:#000;
+  margin-right:40px;
+}
+
+.product-price{
+  font-size:20px;
+  color:#11A714;
+}
+
+/* ===== YELLOW ROWS ===== */
+.summary-row{
+  max-width:1177px;
+  margin:30px auto;
+  background:#F1C40F;
+  border:1px solid #000;
+  height:100px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 40px;
+  font-size:24px;
+  color:#000;
+}
+
+/* ===== TOTAL ===== */
+.total-row{
+  max-width:1177px;
+  margin:40px auto 0;
+  display:flex;
+  justify-content:space-between;
+  padding:0 40px;
+  font-family:'Crimson Text',serif;
+  font-size:24px;
+  color:#000;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .product-card{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .product-date{
+    margin:10px 0;
+  }
+
+  .summary-row{
+    flex-direction:column;
+    height:auto;
+    gap:10px;
+    padding:20px;
+  }
+
+  .total-row{
+    flex-direction:column;
+    gap:10px;
+    align-items:flex-start;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PRODUCT -->
+<div class="product-card">
+  <img src="DS1.png" alt="Product">
+  <div class="product-name">The Picture Frame set</div>
+  <div class="product-date">22 August 2025</div>
+  <div class="product-price">₹1000</div>
+</div>
+
+<!-- SHIPPING -->
+<div class="summary-row">
+  <span>Shipping</span>
+  <span>Rs.00.0</span>
+</div>
+
+<!-- TAXES -->
+<div class="summary-row">
+  <span>Taxes</span>
+  <span>Rs.00.0</span>
+</div>
+
+<!-- COUPON -->
+<div class="summary-row">
+  <span>Coupon Discount</span>
+  <span>Rs.150</span>
+</div>
+
+<!-- TOTAL -->
+<div class="total-row">
+  <span>Total</span>
+  <span>Rs.850</span>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Product Grid</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;}
+body{background:#fff;color:#000;}
+/* Category Hero Banner */
+.category-hero{
+  width:100%;
+  height:365px;
+  background:url('cathero.png') center/cover no-repeat;
+  margin-top:289px;
+}
+/* Container */
+.products-section{
+    width:100%;
+    max-width:1240px;
+    margin:0 auto;
+    padding:60px 20px;
+}
+
+/* Responsive grid: 4 desktop, 3 tab, 2 mobile */
+.products-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+/* Card */
+.product-card{
+    background:#fff;
+    border:1px solid #000;
+    border-radius:20px;
+    padding:18px;
+    position:relative;
+    height:381px;
+}
+
+/* Product Img */
+.product-card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:20px;
+}
+
+/* Title */
+.product-card h3{
+    margin-top:10px;
+    font-size:16px;
+    font-weight:400;
+}
+
+/* Price */
+.product-card p.price{
+    margin-top:4px;
+    font-size:15px;
+    color:#FF5722;
+}
+
+/* Buttons */
+.btn-row{
+    display:flex;
+    justify-content:space-between;
+    margin-top:12px;
+    align-items:center;
+}
+
+.shop-btn{
+    background:#F1C40F;
+    padding:6px 14px;
+    border-radius:15px;
+    font-size:14px;
+    cursor:pointer;
+}
+.custom-btn{
+    border:1px solid rgba(0,0,0,0.37);
+    border-radius:20px;
+    padding:4px 10px;
+    font-size:12px;
+    cursor:pointer;
+}
+
+/* Heart Icon bubble */
+.like{
+    width:32px;
+    height:32px;
+    border:1px solid #F1C40F;
+    background:#fff;
+    border-radius:10px;
+    position:absolute;
+    top:12px;
+    right:12px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:18px;
+}
+/* Adjust height on smaller screens */
+@media(max-width:1024px){
+  .category-hero{height:300px;margin-top:200px;}
+}
+@media(max-width:768px){
+  .category-hero{height:250px;margin-top:150px;}
+}
+@media(max-width:500px){
+  .category-hero{height:200px;margin-top:100px;}
+}
+</style>
+</head>
+
+<body>
+ <div class="category-hero"></div>
+
+<section class="products-section">
+
+<div class="products-grid">
+
+<!-- Row 1 -->
+<div class="product-card"><span class="like">♡</span><img src="fc1.png"/><h3>The Picture Cup set</h3><p class="price">Rs: 1000 Per Package</p><div class="btn-row"><div class="shop-btn">Shop now</div><div class="custom-btn">Customize</div></div></div>
+
+<div class="product-card"><span class="like">♡</span><img src="fc2.png"/><h3>The Gadget accessories</h3><p class="price">Rs: 1000 Per Package</p><div class="btn-row"><div class="shop-btn">Shop now</div><div class="custom-btn">Customize</div></div></div>
+
+<div class="product-card"><span class="like">♡</span><img src="c4.png"/><h3>The Picture Frame set</h3><p class="price">Rs: 1000 Per Package</p><div class="btn-row"><div class="shop-btn">Shop now</div><div class="custom-btn">Customize</div></div></div>
+
+<div class="product-card"><span class="like">♡</span><img src="e1.png"/><h3>The subscription set</h3><p class="price">Rs: 1000 Per Package</p><div class="btn-row"><div class="shop-btn">Shop now</div><div class="custom-btn">Customize</div></div></div>
+
+<!-- Row 2 -->
+<div class="product-card"><span class="like">♡</span><img src="fc1.png"/><h3>The Greeting Frame set</h3><p class="price">Rs: 1000 Per Package</p><div class="btn-row"><div class="shop-btn">Shop now</div><div class="custom-btn">Customize</div></div></div>
+
+<div class="product-card"><span class="like">♡</span><img src="e2.png"/><h3>The Flower Combo set</h3><p class="price">Rs: 1000 Per Package</p><div class="btn-row"><div class="shop-btn">Shop now</div><div class="custom-btn">Customize</div></div></div>
+
+<div class="product-card"><span class="like">♡</span><img src="e3.png"/><h3>The Toys Combo set</h3><p class="price">Rs: 1000 Per Package</p><div class="btn-row"><div class="shop-btn">Shop now</div><div class="custom-btn">Customize</div></div></div>
+
+<div class="product-card"><span class="like">♡</span><img src="e4.png"/><h3>The Stationary Sets</h3><p class="price">Rs: 1000 Per Package</p><div class="btn-row"><div class="shop-btn">Shop now</div><div class="custom-btn">Customize</div></div></div>
+
+<!-- Row 3 -->
+<div class="product-card"><span class="like">♡</span><img src="e5.png"/><h3>The Picture Frame set</h3><p class="price">Rs: 1000 Per Package</p><div class="btn-row"><div class="shop-btn">Shop now</div><div class="custom-btn">Customize</div></div></div>
+
+<div class="product-card"><span class="like">♡</span><img src="e6.png"/><h3>The Picture clock set</h3><p class="price">Rs: 1000 Per Package</p><div class="btn-row"><div class="shop-btn">Shop now</div><div class="custom-btn">Customize</div></div></div>
+
+<div class="product-card"><span class="like">♡</span><img src="e7.png"/><h3>The Family Frame set</h3><p class="price">Rs: 1000 Per Package</p><div class="btn-row"><div class="shop-btn">Shop now</div><div class="custom-btn">Customize</div></div></div>
+
+<div class="product-card"><span class="like">♡</span><img src="c15.png"/><h3>The Picture Frame set</h3><p class="price">Rs: 1000 Per Package</p><div class="btn-row"><div class="shop-btn">Shop now</div><div class="custom-btn">Customize</div></div></div>
+
+</div>
+</section>
+
+</body>
+</html>

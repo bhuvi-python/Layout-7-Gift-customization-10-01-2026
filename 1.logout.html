@@ -1,0 +1,712 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account - Logout</title>
+
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;600&family=Neonderthaw&display=swap" rel="stylesheet">
+
+    <style>
+      :root{
+        --yellow:#F1C40F;
+        --orange:#FF5722;
+        --black:#000;
+        --white:#fff;
+        --gray:#f5f5f5;
+        --radius-sm:10px;
+        --radius-md:15px;
+        --radius-lg:25px;
+        --shadow:0 5px 10px rgba(0,0,0,.15);
+      }
+
+    
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: Poppins;
+        color: var(--dark);
+        background: var(--light);
+        line-height: 1.6;
+      
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      /* ================= HEADER ================= */
+      /* ================= HEADER ================= */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 1rem 2rem;
+  gap: 4rem;
+  flex-wrap: wrap;      /* 🔥 makes search bar go below */
+   
+}
+
+/* LOGO */
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.logo img {
+  width: 180px;
+  border-radius: 50%;
+}
+/* GROUP A — HEADER + FOOTER LOGOS (blink ON while hero OFF) */
+@keyframes blinkLogo {
+  0%,49%   { filter: brightness(1.5); }   /* ON */
+  50%,100% { filter: brightness(0.6); }   /* OFF */
+}
+
+.logo-sync {
+  animation: blinkLogo 1.4s infinite steps(1);
+}
+
+
+/* MENU */
+nav ul {
+  position: relative;
+  bottom:40px;
+  display: flex;
+  gap: 40px;
+  list-style: none;
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.search-bar
+ {
+  align-items: center;
+  border: 2px solid #F1C40F;    /* yellow border */
+  background: #f8f8f8;
+  border-radius: 10px;
+  padding: 0.6rem 1rem;
+  width: 310px;
+  height: 50px;
+  margin-top: 10px;
+  position:relative;
+  bottom:170px;
+  left:730px;
+}
+
+.search-bar input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 18px;
+}
+
+/* Search icon styling */
+.search-bar img {
+  width: 35px;
+  height: 28px;
+  cursor: pointer;
+  position:relative;
+  left:250px;
+  bottom:55px;
+
+}
+ 
+ /* ICON AREA */
+.header-icons {
+    display: flex;  
+    align-items: center;
+    gap: 22px;
+    position: relative;
+}
+
+.profile-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.icon-wrap {
+    position: relative;
+    cursor: pointer;
+}
+
+.icon {
+    width: 32px;
+    height: 32px;
+}
+
+.red-dot {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 10px;
+    height: 10px;
+    background: red;
+    border-radius: 50%;
+    display: none;
+}
+
+/* DROPDOWN */
+.dropdown-panel {
+    position: absolute;
+    top: 85px;
+    right: 40px;
+    background: #F1C40F;
+    color: #fff;
+    width: 300px;
+    border-radius: 10px;
+    padding: 15px;
+    display: none;
+    z-index: 99;
+    font-size: 22px;
+}
+.dropdown-panel a{
+   display: block;          /* make each item full width */
+    
+    margin: 6px 0;
+    text-decoration: none;
+    background: #000;        /* black background */
+    color: white;
+    border-radius: 3px;
+    
+}
+.dropdown-panel p {
+    margin: 10px 0;
+    cursor: pointer;
+}
+/* HORIZONTAL LINE WITH SIDE GAP */
+.dropdown-line{
+    display: block;
+    width: 85%;              /* 👈 line does NOT touch edges */
+    height: 2px;
+    background: #ffffff;
+    margin: 6px auto 12px;   /* 👈 centers the line */
+    border-radius: 2px;
+}
+
+/* ✅ HORIZONTAL LINE AFTER "MY ACCOUNTS" */
+.dropdown-line{
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: #ffffff;   /* line color */
+    margin-bottom: 12px;
+    opacity: 0.8;
+}
+/* NOTIFICATION POPUP */
+.notification-box {
+    position: absolute;
+    top: 165px;
+    right: 0px;
+    background: #F1C40F;
+    padding: 18px 22px;
+    border-radius: 14px;
+    width: 1000px;
+    color: #000;
+    z-index: 999;
+    display: none;
+}
+
+/* HEADER */
+.notify-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+/* CLOSE ICON */
+.close-btn {
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* LIST */
+.notify-list {
+    padding-left: 18px;
+}
+
+.notify-list li {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+ 
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    padding: 20px 0;
+    font-weight: 600;
+    margin-right: 100px;
+}
+.navbar a{
+    text-decoration: none;
+    color: white;
+}
+.navbar .active{
+    color: black;
+}
+  
+/* ================= PAGE ================= */
+.account-wrapper
+{
+  max-width:1200px;
+  margin:40px auto;
+  padding:20px;
+}
+
+.account-title
+{
+  text-align:center;
+  font-family:'Crimson Text';
+  font-size:32px;
+  margin-bottom:30px;
+}
+
+/* ================= LAYOUT ================= */
+.account-layout{
+  display:grid;
+  grid-template-columns:500px 1fr;
+  gap:20px;
+
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar
+{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+
+.sidebar button
+{
+  width:400px;
+  height:100px;
+  border-radius:15px;
+  border:1px solid #000;
+  font-size:18px;
+  cursor:pointer;
+  margin-top: 50px;
+  box-shadow:4px 4px 4px rgba(0,0,0,0.25);
+}
+
+.sidebar .active
+{
+  background:#000;
+  color:#fff;
+}
+
+.sidebar .green
+{
+  background:#F1C40F;
+  color:#fff;
+  font-size: 20px;
+  column-gap: 5px;
+}
+
+/* ================= LOGOUT CONTENT ================= */
+.logout-card{
+  max-width:420px;
+  margin-top:20px;
+  
+ 
+}
+
+.logout-card h3{
+  font-family:'Crimson Text';
+  font-size:36px;
+  margin-top:120px;
+  margin-bottom: 50px;
+}
+
+.logout-card p{
+  font-family:'Crimson Text';
+  font-size:24px;
+  color:rgba(0,0,0,0.76);
+  margin-bottom:50px;
+  text-align: center;
+}
+
+/* BUTTON */
+.logout-btn{
+  width:289px;
+  height:85px;
+  background:#F1C40F;
+  border-radius:17px;
+  border:none;
+  color:#fff;
+  font-family:'Crimson Text';
+  font-size:24px;
+  cursor:pointer;
+ margin-left: 120px;
+}
+
+  /* OVERLAYS */
+    .overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.6);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:999;
+    }
+
+    .overlay.active{display:flex}
+
+    .modal{
+      background:url("t1.png") center/cover no-repeat;
+      width:380px;
+      height:520px;
+      padding:30px;
+      border-radius:10px;
+      background-color:#fff;
+    }
+
+    .modal h3{
+      text-align:center;
+      margin-bottom:20px;
+      font-size:28px;
+    }
+
+    .modal input{
+      width:100%;
+      padding:12px;
+      margin-bottom:15px;
+      border:1px solid var(--yellow);
+      border-radius:14px;
+      font-family:Open Sans;
+    }
+
+    .login-btn{
+      width:100%;
+      padding:12px;
+      background:var(--yellow);
+      border:none;
+      border-radius:14px;
+      font-size:18px;
+      cursor:pointer;
+    }
+
+    .success{
+      font-size:28px;
+      color:var(--yellow);
+      border:2px solid var(--yellow);
+      padding:20px;
+      text-align:center;
+      display:none;
+    }
+/* ========== FOOTER ========== */
+.footer{
+  background:#F1C40F;
+  padding:40px 60px 20px;
+  width:100%;
+  margin-top:50px;
+}
+
+.footer-container{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:40px;
+}
+
+/* Logo + name */
+.footer-left{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+}
+.footer-logo{
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  object-fit:cover;
+}
+.brand-name{
+  font-family:'Neonderthaw', cursive;
+  font-size:32px;
+  margin-top:10px;
+}
+
+/* Columns */
+.footer-col p{
+  font-size:22px;
+  margin:6px 0;
+}
+
+/* Contact column */
+.footer-contact p{
+  font-size:22px;
+  margin:6px 0;
+}
+
+/* Icons row */
+.footer-social{
+  display:flex;
+  gap:12px;
+  margin-top:10px;
+}
+.footer-social img{
+  width:150px;
+  height:50px;
+  position: relative;
+  left:150px;
+   
+}
+
+/* Bottom bar */
+.footer-bottom{
+  text-align:center;
+  margin-top:30px;
+  position: relative;
+  left:150px;
+}
+.footer-bottom p{
+  font-size:16px;
+  margin:4px 0;
+}
+
+/* RESPONSIVE */
+/* ================= RESPONSIVE ================= */
+@media(max-width:1100px){
+  .product-scroll{
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media(max-width:768px){
+  .product-scroll{
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+ 
+ 
+</style>
+</head>
+
+<body>
+<!-- ================= HEADER ================= -->
+  <header>
+    <div class="logo">
+      <img src="logo.png" class="header-logo logo-sync" alt="Logo">
+      <figcaption style="font-size: 30px;font-family:'Neonderthaw',cursive;">VibeyGiftoy</figcaption>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="1.home-profile.html"class="active">Home</a></li>
+        <li><a href="1.categories.html">Categories</a></li>
+        <li><a href="1.gallery.html">Gallery</a></li>
+        <li><a href="1.blogs.html">Blogs</a></li>
+        <li><a href="1.contact.html">Contact us</a></li>
+        <li><a href="1.about.html">About us</a></li>
+      </ul>
+    </nav>
+
+       <div class="header-icons">
+
+        <img src="profile.png" class="profile-img" id="profileBtn">
+
+        <div class="icon-wrap" id="heartBtn">
+            <img src="heart.png" class="icon">
+            <span class="red-dot" id="heartDot"></span>
+        </div>
+
+        <div class="icon-wrap" id="cartBtn">
+            <img src="cart.png" class="icon">
+            <span class="red-dot" id="cartDot"></span>
+        </div>
+
+        <div class="icon-wrap" id="bellBtn">
+            <img src="bell.png" class="icon">
+        </div>
+
+    </div>
+
+ 
+     <div class="search-bar">
+    <form autocomplete="off">
+  <input style="display:none">
+  <input 
+    type="search" 
+    placeholder="Search"
+    name="no-autofill-search"
+    autocomplete="off"
+  >
+</form>
+
+      <img src="searchicon.png" alt="searchimg">
+    </div>
+  </header>
+<!-- DROPDOWNS -->
+<div class="dropdown-panel" id="accountMenu">
+    <p>My Accounts</p>
+   <span class="dropdown-line"></span>
+    <a href="1.proaccinfo.html"><p>Account Information</p></a>
+    <a href=" 1.pro-myorder.html"><p>My Order</p></a>
+    <a href="1.pro-trackorder.html"><p>Tracking Order</p></a>
+    <a href="1.pro-personal-pwg.html"><p>Password Manager</p></a>
+    <a href="1.pro-Logout.html"><p>Logout</p></a>
+</div>
+
+<!-- NOTIFICATION POPUP -->
+<div class="notification-box" id="notifyBox">
+    <div class="notify-header">
+        <span>Order Updates</span>
+        <span class="close-btn" onclick="closeNotify()">✕</span>
+    </div>
+
+    <ul class="notify-list">
+        <li>“Your order has been placed successfully! We'll notify you once it’s out for delivery.”</li>
+        <li>“Good news! Your groceries are on the way. Track your delivery in real time.”</li>
+        <li>“Your order has been delivered. Thank you for shopping with us!”</li>
+    </ul>
+</div>
+<!-- ================= PAGE ================= -->
+<div class="account-wrapper">
+
+  <h2 class="account-title">My Account</h2>
+
+  <div class="account-layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <a href="1.pro-personal-pw.html"><button class="green">Personal Information</button></a>
+      <a href="1.pro-sub-myorder.html"><button class="green">My Order</button></a>
+     <a href="1.pro-personal-pw.html"><button class="green">Password Manager</button></a>
+      <button class="active">Logout</button></a>
+    </div>
+
+    <!-- LOGOUT CONFIRMATION -->
+    <div class="logout-card">
+      <h3>Log Out</h3>
+      <p>Are you sure, you want to log out?</p>
+      <a href="1.profile-PersonalInfo.html"><button class="logout-btn">Yes, Logout</button></a>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== FINAL FOOTER ===== -->
+
+ 
+<!-- REGISTER OVERLAY -->
+<div class="overlay" id="registerOverlay">
+  <div class="modal">
+    <h3>Register Free !</h3>
+    <input placeholder="Enter your e-mail">
+    <input placeholder="Password" type="password">
+    <button class="login-btn" id="loginBtn">Login</button>
+    <div class="success" id="successMsg">Login Successfully</div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Left logo -->
+    <div class="footer-left">
+      <img src="logo.png" class="footer-logo logo-sync" alt="Logo" class="footer-logo">
+      <h2 class="brand-name">VibeyGiftoy</h2>
+    </div>
+
+    <!-- Customer Service -->
+    <div class="footer-col">
+      <p>Customer service</p>
+      <p>My Account</p>
+      <p>Checkup</p>
+      <p>FAQ</p>
+      <p>Return</p>
+    </div>
+
+    <!-- Company -->
+    <div class="footer-col">
+      <p>Company</p>
+      <p>About us</p>
+      <p>Blogs</p>
+      <p>Contact us</p>
+      <p>Career</p>
+    </div>
+
+    <!-- Info -->
+    <div class="footer-col">
+      <p>Our information</p>
+      <p>Privacy</p>
+      <p>Terms & Condition</p>
+      <p>Customer Feed back</p>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-contact">
+      <p>Mobile: 123-456-789</p>
+      <p>Email_Vibeygif@gmail.com</p>
+      <p>Address : 12,,north city-001</p>
+
+      <div class="footer-social">
+        <img src="socialicons.png" alt="WhatsApp">
+        
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom strip -->
+  <div class="footer-bottom">
+    <p>© 2025 Giftey. co. All rights reserved.</p>
+    <p><strong>Terms & Conditions | Privacy Policy</strong></p>
+  </div>
+</footer>
+
+<script>
+  const profileBtn = document.getElementById("profileBtn");
+const heartBtn = document.getElementById("heartBtn");
+const cartBtn = document.getElementById("cartBtn");
+const bellBtn = document.getElementById("bellBtn");
+const accountMenu = document.getElementById("accountMenu");
+const notifyBox = document.getElementById("notifyBox");
+let cartTimer = null;
+/* ================= PROFILE ================= */
+profileBtn.onclick = () => {
+    accountMenu.style.display = accountMenu.style.display === "block" ? "none" : "block";
+    notifyBox.style.display = "none";
+};
+
+heartBtn.onclick = () => {
+    heartDot.style.display = "block";
+    cartDot.style.display = "none";
+
+  /* REGISTER FLOW */
+  const overlay=document.getElementById("registerOverlay");
+  document.getElementById("registerBtn").addEventListener("click",()=>overlay.classList.add("active"));
+
+  document.getElementById("loginBtn").addEventListener("click",()=>{
+    const msg=document.getElementById("successMsg");
+    msg.style.display="block";
+    setTimeout(()=>{window.location.href="1.Home.html"},3000);
+  });
+
+}  
+</script>
+
+
+</body>
+</html>

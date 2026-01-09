@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Payment Selection</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  margin:0;
+  padding:40px;
+  background:#fff;
+}
+
+/* ===== TITLE ===== */
+.page-title{
+  text-align:center;
+  font-size:32px;
+  font-weight:600;
+  margin-bottom:30px;
+}
+
+/* ===== PRODUCT BAR ===== */
+.product-bar{
+  max-width:1158px;
+  margin:0 auto 40px;
+  border:1px solid rgba(0,0,0,0.48);
+  display:flex;
+  align-items:center;
+  padding:20px;
+  gap:30px;
+}
+
+.product-bar img{
+  width:145px;
+  height:193px;
+  object-fit:cover;
+  border-radius:5px;
+}
+
+.product-name{ flex:1; font-size:24px; }
+.product-date{ font-size:24px; }
+.product-price{ font-size:20px; color:#11A714; }
+
+/* ===== MAIN GRID ===== */
+.main-grid{
+  display:grid;
+  grid-template-columns: 432px 1fr;
+  gap:40px;
+  max-width:1200px;
+  margin:auto;
+}
+
+/* ===== ORDER SUMMARY ===== */
+.order-summary{
+  border:1px solid #000;
+  border-radius:10px;
+  padding:20px;
+  box-shadow:3px 4px 4px rgba(0,0,0,0.25);
+}
+
+.order-summary h3{
+  margin:0 0 10px;
+}
+
+.divider{
+  border-top:1px solid rgba(0,0,0,0.2);
+  margin:10px 0;
+}
+
+.line{
+  display:flex;
+  justify-content:space-between;
+  margin:6px 0;
+}
+
+.total span:last-child{
+  color:#11A714;
+  font-weight:600;
+}
+
+/* ===== LEFT IMAGE ===== */
+.left-image img{
+  width:100%;
+  margin-top:30px;
+  border-radius:5px;
+}
+
+/* ===== PAYMENT AREA ===== */
+.payment-area{
+  display:flex;
+  flex-direction:column;
+  gap:30px;
+}
+
+/* ===== UPI OPTIONS ===== */
+.upi-options{
+  display:flex;
+  gap:60px;
+  align-items:center;
+}
+
+.upi-option{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  cursor:pointer;
+}
+
+.upi-option input{
+  display:none;
+}
+
+.radio{
+  width:35px;
+  height:35px;
+  border:1px solid rgba(0,0,0,0.6);
+  border-radius:50%;
+  position:relative;
+}
+
+.radio::after{
+  content:'';
+  width:15px;
+  height:15px;
+  background:#F1C40F;
+  border-radius:50%;
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  opacity:0;
+}
+
+.upi-option input:checked + .radio::after{
+  opacity:1;
+}
+
+.upi-logo{
+  width:130px;
+  height:130px;
+  border:1px solid #000;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.upi-logo img{
+  width:80%;
+}
+
+/* ===== PAYMENT BOX ===== */
+.payment-box{
+  border:2px dashed #000;
+  border-radius:20px;
+  padding:30px;
+  display:flex;
+  gap:40px;
+  position:relative;
+}
+
+/* LEFT FORM */
+.payment-left{
+  width:350px;
+  display:flex;
+  flex-direction:column;
+}
+
+.payment-left label{
+  font-size:18px;
+  margin-bottom:8px;
+}
+
+.payment-left input{
+  width:100%;
+  height:50px;
+  border:1px solid #000;
+  border-radius:10px;
+  padding:0 15px;
+  margin-bottom:25px;
+}
+
+/* Proceed button */
+.proceed-btn{
+  width:133px;
+  height:55px;
+  background:#F1C40F;
+  border:none;
+  border-radius:10px;
+  font-size:18px;
+  cursor:pointer;
+  margin-top:-5px;
+  margin-left: 220px;
+}
+
+/* RIGHT LOGO */
+.payment-logo{
+  width:230px;
+  height:230px;
+  border:1px solid #000;
+  border-radius:75px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-top:10px;
+}
+
+.payment-logo img{
+  width:70%;
+}
+
+/* ===== SUCCESS POPUP ===== */
+.success-popup{
+  position:absolute;
+  inset:0;
+  background:#000;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  border-radius:20px;
+  animation:flicker 0.5s infinite;
+}
+
+.success-popup img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:20px;
+}
+
+/* 🔥 Flicker Animation */
+@keyframes flicker{
+  0%   { opacity:1; }
+  10%  { opacity:0.85; }
+  20%  { opacity:1; }
+  30%  { opacity:0.9; }
+  40%  { opacity:1; }
+  50%  { opacity:0.8; }
+  60%  { opacity:1; }
+  70%  { opacity:0.95; }
+  80%  { opacity:1; }
+  90%  { opacity:0.85; }
+  100% { opacity:1; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1000px){
+  .main-grid{
+    grid-template-columns:1fr;
+  }
+  .upi-options{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .payment-box{
+    flex-direction:column;
+  }
+  .payment-logo{
+    margin:auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page-title">Payment Selection</div>
+
+<!-- PRODUCT -->
+<div class="product-bar">
+  <img src="DS1.png">
+  <div class="product-name">The Picture Frame set</div>
+  <div class="product-date">22 August 2025</div>
+  <div class="product-price">₹1000</div>
+</div>
+
+<div class="main-grid">
+
+  <!-- LEFT -->
+  <div>
+    <div class="order-summary">
+      <h3>Order Summary</h3>
+      <div class="divider"></div>
+
+      <div class="line"><span>Items</span><span>1</span></div>
+      <div class="line"><span>Subtotal</span><span>Rs.1200</span></div>
+      <div class="line"><span>Shipping</span><span>Rs.00.0</span></div>
+      <div class="line"><span>Taxes</span><span>Rs.00.0</span></div>
+      <div class="line"><span>Coupon Discount</span><span>Rs.200</span></div>
+
+      <div class="divider"></div>
+
+      <div class="line total"><span>Total</span><span>₹1000</span></div>
+    </div>
+
+    <div class="left-image">
+      <img src="payment.png">
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="payment-area">
+
+    <!-- UPI -->
+    <div class="upi-options">
+      <label class="upi-option">
+        <input type="radio" name="upi" checked>
+        <span class="radio"></span>
+        <div class="upi-logo"><img src="gpay.png"></div>
+      </label>
+
+      <label class="upi-option">
+        <input type="radio" name="upi">
+        <span class="radio"></span>
+        <div class="upi-logo"><img src="phonepe.png"></div>
+      </label>
+
+      <label class="upi-option">
+        <input type="radio" name="upi">
+        <span class="radio"></span>
+        <div class="upi-logo"><img src="paytm.png"></div>
+      </label>
+    </div>
+
+    <!-- PAYMENT FORM -->
+    <div class="payment-box">
+
+      <div class="payment-left">
+        <label>Name :</label>
+        <input type="text">
+
+        <label>Enter UPI ID</label>
+        <input type="text">
+
+        <button class="proceed-btn" id="proceedBtn">Proceed</button>
+      </div>
+
+      <div class="payment-logo">
+        <img src="gpay.png">
+      </div>
+
+      <!-- SUCCESS POPUP -->
+      <div class="success-popup" id="successPopup">
+        <img src="payment success.png">
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+document.querySelectorAll('.upi-option').forEach(option=>{
+  option.addEventListener('click',()=>{
+    option.querySelector('input').checked = true;
+  });
+});
+
+document.getElementById('proceedBtn').addEventListener('click',()=>{
+  const popup = document.getElementById('successPopup');
+  popup.style.display='flex';
+
+  setTimeout(()=>{
+    window.location.href='1.order completed.html';
+  },3000);
+});
+</script>
+
+</body>
+</html>

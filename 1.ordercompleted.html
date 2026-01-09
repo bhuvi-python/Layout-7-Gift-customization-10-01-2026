@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Order Summary</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Crimson+Text&display=swap" rel="stylesheet">
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  margin:0;
+  padding:30px;
+  background:#fff;
+}
+
+/* ===== TOP INFO BAR ===== */
+.info-bar{
+  background:#F1C40F;
+  padding:30px;
+  display:grid;
+  grid-template-columns: repeat(4,1fr) auto;
+  align-items:center;
+  gap:20px;
+}
+
+.info-item h4{
+  margin:0;
+  font-size:18px;
+  font-weight:400;
+  color:rgba(0,0,0,0.8);
+}
+
+.info-item p{
+  margin:5px 0 0;
+  font-size:22px;
+}
+
+.invoice-btn{
+  background:#fff;
+  border:none;
+  border-radius:45px;
+  padding:14px 30px;
+  font-size:20px;
+  cursor:pointer;
+}
+
+/* ===== PRODUCT CARD ===== */
+.product-card{
+  max-width:1158px;
+  margin:30px auto;
+  border:1px solid rgba(0,0,0,0.48);
+  display:flex;
+  align-items:center;
+  padding:20px;
+  gap:30px;
+}
+
+.product-card img{
+  width:145px;
+  height:193px;
+  object-fit:cover;
+  border-radius:5px;
+}
+
+.product-name{
+  flex:1;
+  font-size:24px;
+}
+
+.product-date{
+  font-size:24px;
+}
+
+.product-price{
+  font-size:20px;
+  color:#11A714;
+}
+
+/* ===== SUMMARY ROWS ===== */
+.summary-row{
+  max-width:1177px;
+  margin:20px auto;
+  background:#F1C40F;
+  border:1px solid #000;
+  padding:30px;
+  display:flex;
+  justify-content:space-between;
+  font-size:24px;
+}
+
+.summary-total{
+  max-width:1177px;
+  margin:30px auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.summary-total span{
+  font-size:24px;
+}
+
+.summary-total .amount{
+  color:#11A714;
+  font-size:22px;
+}
+
+/* ===== TRACK BUTTON ===== */
+.track-wrapper{
+  max-width:1177px;
+  margin:40px auto 0;
+  display:flex;
+  justify-content:flex-end;
+}
+
+.track-btn{
+  background:#F1C40F;
+  border:none;
+  border-radius:10px;
+  padding:12px 40px;
+  font-size:24px;
+  font-family:'Crimson Text',serif;
+  color:#fff;
+  cursor:pointer;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .info-bar{
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+  }
+
+  .product-card{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .summary-row{
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .summary-total{
+    flex-direction:column;
+    gap:10px;
+    align-items:flex-start;
+  }
+
+  .track-wrapper{
+    justify-content:center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="info-bar">
+  <div class="info-item">
+    <h4>Order ID</h4>
+    <p>#SJKD456FH</p>
+  </div>
+
+  <div class="info-item">
+    <h4>Payment Method</h4>
+    <p>G-PAY</p>
+  </div>
+
+  <div class="info-item">
+    <h4>Transaction Id</h4>
+    <p>TF59DHJK</p>
+  </div>
+
+  <div class="info-item">
+    <h4>Estimate Delivery Date</h4>
+    <p>28 June 2025</p>
+  </div>
+
+  <button class="invoice-btn" onclick="location.href='1.invoice.html'">
+    Download Invoice
+  </button>
+</div>
+
+<!-- PRODUCT -->
+<div class="product-card">
+  <img src="DS1.png">
+  <div class="product-name">The Picture Frame set</div>
+  <div class="product-date">22 August 2025</div>
+  <div class="product-price">₹1000</div>
+</div>
+
+<!-- SHIPPING -->
+<div class="summary-row">
+  <span>Shipping</span>
+  <span>Rs.00.0</span>
+</div>
+
+<!-- TAX -->
+<div class="summary-row">
+  <span>Taxes</span>
+  <span>Rs.00.0</span>
+</div>
+
+<!-- COUPON -->
+<div class="summary-row">
+  <span>Coupon Discount</span>
+  <span>Rs.150</span>
+</div>
+
+<!-- TOTAL -->
+<div class="summary-total">
+  <span>Total</span>
+  <span class="amount">₹850</span>
+</div>
+
+<!-- TRACK ORDER -->
+<div class="track-wrapper">
+  <button class="track-btn" onclick="location.href='1.tracking.html'">
+    Track Order
+  </button>
+</div>
+
+</body>
+</html>

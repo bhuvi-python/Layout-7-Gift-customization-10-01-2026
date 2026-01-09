@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Checkout</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  margin:0;
+  padding:40px;
+  background:#fff;
+}
+
+/* ===== MAIN LAYOUT ===== */
+.checkout-wrapper{
+  display:grid;
+  grid-template-columns: 1fr 420px;
+  gap:40px;
+  max-width:1400px;
+  margin:auto;
+}
+
+/* ===== BILLING LEFT ===== */
+.billing-box{
+  background:#F1C40F;
+  border-radius:30px;
+  padding:40px 50px;
+  box-shadow:3px 4px 4px rgba(0,0,0,0.25);
+  display:flex;
+  flex-direction:column;
+  min-height:1200px;
+}
+
+.billing-title{
+  font-size:32px;
+  margin-bottom:20px;
+}
+
+/* Fields spread evenly */
+.billing-fields{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  flex-grow:1;
+}
+
+/* Rows */
+.form-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+}
+
+.form-group{
+  width:100%;
+}
+
+.form-group.full{
+  width:100%;
+}
+
+label{
+  font-size:16px;
+  margin-bottom:6px;
+  display:block;
+}
+
+input,select{
+  width:100%;
+  height:56px;
+  padding:0 18px;
+  border-radius:30px;
+  border:1px solid #000;
+  font-size:15px;
+  background:#fff;
+}
+
+/* ===== RADIO BUTTONS ===== */
+.delivery-options{
+  display:flex;
+  gap:30px;
+  margin-top:20px;
+}
+
+.delivery-box{
+  flex:1;
+  background:#fff;
+  border:1px solid #000;
+  border-radius:100px;
+  padding:18px 30px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  cursor:pointer;
+  box-shadow:3px 4px 4px rgba(0,0,0,0.25);
+}
+
+.delivery-box input{
+  display:none;
+}
+
+.custom-radio{
+  width:22px;
+  height:22px;
+  border:1.5px solid #000;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.custom-radio::after{
+  content:'';
+  width:12px;
+  height:12px;
+  background:#ff5c8d;
+  border-radius:50%;
+  opacity:0;
+  transition:.2s;
+}
+
+.delivery-box input:checked + .custom-radio::after{
+  opacity:1;
+}
+
+/* ===== RIGHT SUMMARY ===== */
+.summary-col{
+  display:flex;
+  flex-direction:column;
+  gap:30px;
+}
+
+.order-summary{
+  border:1px solid #000;
+  border-radius:10px;
+  padding:20px;
+  box-shadow:3px 4px 4px rgba(0,0,0,0.25);
+}
+
+.order-summary h3{
+  margin:0 0 10px;
+}
+
+.summary-divider{
+  border-top:1px solid rgba(0,0,0,0.3);
+  margin:12px 0;
+}
+
+.summary-line{
+  display:flex;
+  justify-content:space-between;
+  font-size:14px;
+  margin:8px 0;
+}
+
+.total{
+  font-weight:600;
+}
+
+.total span{
+  color:#11A714;
+}
+
+.pay-btn{
+  margin-top:15px;
+  width:100%;
+  height:44px;
+  background:#F1C40F;
+  border:none;
+  border-radius:10px;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* Image */
+.summary-image img{
+  width:100%;
+  border-radius:5px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1000px){
+  .checkout-wrapper{
+    grid-template-columns:1fr;
+  }
+  .billing-box{
+    min-height:auto;
+  }
+  .delivery-options{
+    flex-direction:column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="checkout-wrapper">
+
+  <!-- LEFT -->
+  <div class="billing-box">
+
+    <div class="billing-title">Billing Details</div>
+
+    <div class="billing-fields">
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name*</label>
+          <input placeholder="Ex.John">
+        </div>
+        <div class="form-group">
+          <label>Last Name*</label>
+          <input placeholder="Ex.Doe">
+        </div>
+      </div>
+
+      <div class="form-group full">
+        <label>Country*</label>
+        <select><option>Select Country</option></select>
+      </div>
+
+      <div class="form-group full">
+        <label>Street Address*</label>
+        <input placeholder="Enter Street Address">
+      </div>
+
+      <div class="form-group full">
+        <label>City*</label>
+        <select><option>Select City</option></select>
+      </div>
+
+      <div class="form-group full">
+        <label>State*</label>
+        <select><option>Select State</option></select>
+      </div>
+
+      <div class="form-group full">
+        <label>Zip Code*</label>
+        <select><option>Select Zipcode</option></select>
+      </div>
+
+      <div class="form-group full">
+        <label>Phone*</label>
+        <input placeholder="Enter Phone number">
+      </div>
+
+      <div class="form-group full">
+        <label>E-Mail*</label>
+        <input placeholder="Enter E-mail Id">
+      </div>
+
+    </div>
+
+    <!-- RADIO -->
+    <div class="delivery-options">
+      <label class="delivery-box">
+        <input type="radio" name="address" checked>
+        <span class="custom-radio"></span>
+        Use a diffrent billing address
+      </label>
+
+      <label class="delivery-box">
+        <input type="radio" name="address">
+        <span class="custom-radio"></span>
+        Same as shipping address
+      </label>
+    </div>
+
+  </div>
+
+  <!-- RIGHT -->
+  <div class="summary-col">
+
+    <div class="order-summary">
+      <h3>Order Summary</h3>
+      <div class="summary-divider"></div>
+
+      <div class="summary-line"><span>Items</span><span>1</span></div>
+      <div class="summary-line"><span>Subtotal</span><span>Rs.1200</span></div>
+      <div class="summary-line"><span>Shipping</span><span>Rs.00.0</span></div>
+      <div class="summary-line"><span>Taxes</span><span>Rs.00.0</span></div>
+      <div class="summary-line"><span>Coupon Discount</span><span>Rs.200</span></div>
+
+      <div class="summary-divider"></div>
+
+      <div class="summary-line total">
+        <span>Total</span>
+        <span>₹1000</span>
+      </div>
+
+      <!-- REDIRECT BUTTON -->
+      <button class="pay-btn" onclick="goToPayment()">Proceed to pay</button>
+    </div>
+
+    <div class="summary-image">
+      <img src="checkout.png" alt="">
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+document.querySelectorAll('.delivery-box').forEach(box=>{
+  box.addEventListener('click',()=>{
+    box.querySelector('input').checked = true;
+  });
+});
+
+function goToPayment(){
+  window.location.href = "1.payment.html";
+}
+</script>
+
+</body>
+</html>
