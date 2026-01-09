@@ -1022,52 +1022,70 @@ nav ul {
 </footer>
 
 <script>
+/* ICONS */
 const profileBtn = document.getElementById("profileBtn");
 const heartBtn = document.getElementById("heartBtn");
-const cartBtn = document.getElementById("cartBtn");
-const bellBtn = document.getElementById("bellBtn");
+const cartBtn   = document.getElementById("cartBtn");
+const bellBtn   = document.getElementById("bellBtn");
+
 const accountMenu = document.getElementById("accountMenu");
-const notifyBox = document.getElementById("notifyBox");
-let cartTimer = null;
-/* ================= PROFILE ================= */
+const notifyBox   = document.getElementById("notifyBox");
+const heartDot    = document.getElementById("heartDot");
+const cartDot     = document.getElementById("cartDot");
+
+/* POPUP MODAL */
+const modal       = document.getElementById("notifyModal");
+const closeBtn    = document.querySelector(".close");
+
+/* REGISTER PANEL */
+const overlay     = document.getElementById("registerOverlay");
+const loginBtn    = document.getElementById("loginBtn");
+const successMsg  = document.getElementById("successMsg");
+
+/* SHOW ACCOUNT MENU */
 profileBtn.onclick = () => {
-    accountMenu.style.display = accountMenu.style.display === "block" ? "none" : "block";
-    notifyBox.style.display = "none";
+  accountMenu.style.display =
+    accountMenu.style.display === "block" ? "none" : "block";
+  modal.style.display = "none";
 };
 
+/* HEART — Marks favorite & opens register */
 heartBtn.onclick = () => {
-    heartDot.style.display = "block";
-    cartDot.style.display = "none";
+  heartDot.style.display = "block";
+  cartDot.style.display = "none";
 
-  /* REGISTER FLOW */
-  const overlay=document.getElementById("registerOverlay");
-  document.getElementById("registerBtn").addEventListener("click",()=>overlay.classList.add("active"));
+  overlay.classList.add("active");
+};
 
-  document.getElementById("loginBtn").addEventListener("click",()=>{
-    const msg=document.getElementById("successMsg");
-    msg.style.display="block";
-    setTimeout(()=>{window.location.href="1.Home.html"},3000);
-  });
+/* CART — Show red alert */
+cartBtn.onclick = () => {
+  cartDot.style.display = "block";
+  heartDot.style.display = "none";
+};
 
-  
-}
-  const bellBtn = document.getElementById("bellBtn");
-const modal = document.getElementById("notifyModal");
-const closeBtn = document.querySelector(".close");
-
-bellBtn.addEventListener("click", () => {
+/* BELL — Open notification modal */
+bellBtn.onclick = () => {
   modal.style.display = "flex";
-});
+  accountMenu.style.display = "none";
+};
 
-closeBtn.addEventListener("click", () => {
+/* Close modal (X icon) */
+closeBtn.onclick = () => {
   modal.style.display = "none";
-});
+};
 
-window.addEventListener("click", (e) => {
+/* Click outside modal closes */
+window.onclick = (e) => {
   if (e.target === modal) modal.style.display = "none";
-});
+};
 
- 
+/* Register/Login button success */
+loginBtn.onclick = () => {
+  successMsg.style.display = "block";
+  setTimeout(() => {
+    window.location.href = "1.home-profile.html";
+  }, 2500);
+};
 </script>
 
 </body>
