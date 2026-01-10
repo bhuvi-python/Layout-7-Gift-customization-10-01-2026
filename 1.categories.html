@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gift Categories</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-
-<style>
 
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;600&family=Neonderthaw&display=swap" rel="stylesheet">
@@ -297,7 +294,6 @@ nav ul {
 .navbar .active{
     color: black;
 }
- 
     /* OVERLAYS */
     .overlay{
       position:fixed;
@@ -491,142 +487,125 @@ nav ul {
 }
 
 /* ---------------- DROPDOWN PANEL ---------------- */
-.dropdown-panel{
-  display:none;
-  position:absolute;
-  top:58px;
-  left:0;
-  background:#fff;
-  border-radius:12px;
-  padding:12px 18px;
-  width:220px;
-  box-shadow:0 4px 8px rgba(0,0,0,.25);
-  z-index:10;
+/* DROPDOWN */
+.dropdown-panel {
+    position: absolute;
+    top: 85px;
+    right: 40px;
+    background: #F1C40F;
+    color: #fff;
+    width: 300px;
+    border-radius: 10px;
+    padding: 15px;
+    display: none;
+    z-index: 99;
+    font-size: 22px;
 }
-.filter-tab.open + .dropdown-panel{
-  display:block;
+.dropdown-panel a{
+   display: block;          /* make each item full width */
+    
+    margin: 6px 0;
+    text-decoration: none;
+    background: #000;        /* black background */
+    color: white;
+    border-radius: 3px;
+    
+}
+.dropdown-panel p {
+    margin: 10px 0;
+    cursor: pointer;
+}
+/* HORIZONTAL LINE WITH SIDE GAP */
+.dropdown-line{
+    display: block;
+    width: 85%;              /* 👈 line does NOT touch edges */
+    height: 2px;
+    background: #ffffff;
+    margin: 6px auto 12px;   /* 👈 centers the line */
+    border-radius: 2px;
 }
 
-/* options */
-.dropdown-panel label{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  padding:6px 0;
-  font-size:16px;
+/* ✅ HORIZONTAL LINE AFTER "MY ACCOUNTS" */
+.dropdown-line{
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: #ffffff;   /* line color */
+    margin-bottom: 12px;
+    opacity: 0.8;
+}
+/* NOTIFICATION POPUP */
+.notification-box {
+    position: absolute;
+    top: 165px;
+    right: 0px;
+    background: #F1C40F;
+    padding: 18px 22px;
+    border-radius: 14px;
+    width: 1000px;
+    color: #000;
+    z-index: 999;
+    display: none;
 }
 
-/* submit */
-.dropdown-panel button{
-  background:#F1C40F;
-  border:1px solid #000;
-  border-radius:10px;
-  padding:2px 10px;
-  font-size:12px;
-  margin-top:6px;
-  cursor:pointer;
+/* HEADER */
+.notify-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    margin-bottom: 10px;
 }
 
-/* explore */
-.explore-btn{
-  background:#F1C40F;
-  color:#fff;
-  border-radius:50px;
-  padding:12px 28px;
-  font-size:22px;
-  font-weight:500;
-  cursor:pointer;
-  border:none;
-  box-shadow:0 4px 6px rgba(0,0,0,.25);
+/* CLOSE ICON */
+.close-btn {
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: bold;
 }
-.explore-btn:hover{opacity:.9;}
 
+/* LIST */
+.notify-list {
+    padding-left: 18px;
+}
+
+.notify-list li {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+.bell {
+  font-size: 30px;
+  cursor: pointer;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 20px;
+  width: 300px;
+  border-radius: 8px;
+}
+
+/* Close button */
+.close {
+  float: right;
+  font-size: 24px;
+  cursor: pointer;
+}
  
-/* Container */
-.products-section{
-    width:100%;
-    max-width:1240px;
-    margin:0 auto;
-    padding:60px 20px;
-}
 
-/* Responsive grid: 4 desktop, 3 tab, 2 mobile */
-.products-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:25px;
-}
-
-/* Card */
-.product-card{
-    background:#fff;
-    border:1px solid #000;
-    border-radius:20px;
-    padding:18px;
-    position:relative;
-    height:381px;
-}
-
-/* Product Img */
-.product-card img{
-    width:100%;
-    height:250px;
-    object-fit:cover;
-    border-radius:20px;
-}
-
-/* Title */
-.product-card h3{
-    margin-top:10px;
-    font-size:16px;
-    font-weight:400;
-}
-
-/* Price */
-.product-card p.price{
-    margin-top:4px;
-    font-size:15px;
-    color:#FF5722;
-}
-
-/* Buttons */
-.btn-row{
-    display:flex;
-    justify-content:space-between;
-    margin-top:12px;
-    align-items:center;
-}
-
-.shop-btn{
-    background:#F1C40F;
-    padding:6px 14px;
-    border-radius:15px;
-    font-size:14px;
-    cursor:pointer;
-}
-.custom-btn{
-    border:1px solid rgba(0,0,0,0.37);
-    border-radius:20px;
-    padding:4px 10px;
-    font-size:12px;
-    cursor:pointer;
-}
-
-/* Heart Icon bubble */
-.like{
-    width:32px;
-    height:32px;
-    border:1px solid #F1C40F;
-    background:#fff;
-    border-radius:10px;
-    position:absolute;
-    top:12px;
-    right:12px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-size:18px;
-}
 /* ========== FOOTER ========== */
 .footer{
   background:#F1C40F;
@@ -792,7 +771,6 @@ nav ul {
     </ul>
 </div>
  
-
 <section class="hero">
   <img src="c1.png"><img src="c2.png"><img src="c3.png">
 </section>
@@ -965,55 +943,73 @@ nav ul {
     <p><strong>Terms & Conditions | Privacy Policy</strong></p>
   </div>
 </footer>
-
 <script>
+/* ICONS */
 const profileBtn = document.getElementById("profileBtn");
 const heartBtn = document.getElementById("heartBtn");
-const cartBtn = document.getElementById("cartBtn");
-const bellBtn = document.getElementById("bellBtn");
+const cartBtn   = document.getElementById("cartBtn");
+const bellBtn   = document.getElementById("bellBtn");
+
 const accountMenu = document.getElementById("accountMenu");
-const notifyBox = document.getElementById("notifyBox");
-let cartTimer = null;
-/* ================= PROFILE ================= */
+const notifyBox   = document.getElementById("notifyBox");
+const heartDot    = document.getElementById("heartDot");
+const cartDot     = document.getElementById("cartDot");
+
+/* POPUP MODAL */
+const modal       = document.getElementById("notifyModal");
+const closeBtn    = document.querySelector(".close");
+
+/* REGISTER PANEL */
+const overlay     = document.getElementById("registerOverlay");
+const loginBtn    = document.getElementById("loginBtn");
+const successMsg  = document.getElementById("successMsg");
+
+/* SHOW ACCOUNT MENU */
 profileBtn.onclick = () => {
-    accountMenu.style.display = accountMenu.style.display === "block" ? "none" : "block";
-    notifyBox.style.display = "none";
+  accountMenu.style.display =
+    accountMenu.style.display === "block" ? "none" : "block";
+  modal.style.display = "none";
 };
 
+/* HEART — Marks favorite & opens register */
 heartBtn.onclick = () => {
-    heartDot.style.display = "block";
-    cartDot.style.display = "none";
+  heartDot.style.display = "block";
+  cartDot.style.display = "none";
 
-  /* REGISTER FLOW */
-  const overlay=document.getElementById("registerOverlay");
-  document.getElementById("registerBtn").addEventListener("click",()=>overlay.classList.add("active"));
+  overlay.classList.add("active");
+};
 
-  document.getElementById("loginBtn").addEventListener("click",()=>{
-    const msg=document.getElementById("successMsg");
-    msg.style.display="block";
-    setTimeout(()=>{window.location.href="1.Home.html"},3000);
-  });
+/* CART — Show red alert */
+cartBtn.onclick = () => {
+  cartDot.style.display = "block";
+  heartDot.style.display = "none";
+};
 
-  
-}
-  const bellBtn = document.getElementById("bellBtn");
-const modal = document.getElementById("notifyModal");
-const closeBtn = document.querySelector(".close");
-
-bellBtn.addEventListener("click", () => {
+/* BELL — Open notification modal */
+bellBtn.onclick = () => {
   modal.style.display = "flex";
-});
+  accountMenu.style.display = "none";
+};
 
-closeBtn.addEventListener("click", () => {
+/* Close modal (X icon) */
+closeBtn.onclick = () => {
   modal.style.display = "none";
-});
+};
 
-window.addEventListener("click", (e) => {
+/* Click outside modal closes */
+window.onclick = (e) => {
   if (e.target === modal) modal.style.display = "none";
-});
+};
 
- 
+/* Register/Login button success */
+loginBtn.onclick = () => {
+  successMsg.style.display = "block";
+  setTimeout(() => {
+    window.location.href = "1.home-profile.html";
+  }, 2500);
+};
 </script>
+
 
 </body>
 </html>

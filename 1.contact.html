@@ -723,6 +723,87 @@ img{
     <p><strong>Terms & Conditions | Privacy Policy</strong></p>
   </div>
 </footer>
+<script>
+// -------- HEADER & ICONS --------
+const profileBtn = document.getElementById("profileBtn");
+const accountMenu = document.getElementById("accountMenu");
+
+const heartBtn = document.getElementById("heartBtn");
+const cartBtn = document.getElementById("cartBtn");
+const heartDot = document.getElementById("heartDot");
+const cartDot = document.getElementById("cartDot");
+
+const bellBtn = document.getElementById("bellBtn");
+const notifyModal = document.getElementById("notifyModal");
+const closeModalBtn = document.querySelector(".close");
+
+// Register popup elements
+const registerOverlay = document.getElementById("registerOverlay");
+const loginBtn = document.getElementById("loginBtn");
+const successMsg = document.getElementById("successMsg");
+
+// ========= PROFILE MENU =========
+profileBtn.addEventListener("click", () => {
+  const isOpen = accountMenu.style.display === "block";
+  accountMenu.style.display = isOpen ? "none" : "block";
+});
+
+// ========= HEART → REGISTER =========
+heartBtn.addEventListener("click", () => {
+  heartDot.style.display = "block";
+  cartDot.style.display = "none";
+  registerOverlay.classList.add("active");
+});
+
+// ========= CART → REGISTER =========
+cartBtn.addEventListener("click", () => {
+  cartDot.style.display = "block";
+  heartDot.style.display = "none";
+  registerOverlay.classList.add("active");
+});
+
+// ========= LOGIN SUCCESS =========
+if (loginBtn) {
+  loginBtn.addEventListener("click", () => {
+    successMsg.style.display = "block";
+    setTimeout(() => {
+      window.location.href = "1.home-profile.html";
+    }, 2000);
+  });
+}
+
+// Close register overlay when clicking outside
+if (registerOverlay) {
+  registerOverlay.addEventListener("click", (e) => {
+    if (e.target === registerOverlay) {
+      registerOverlay.classList.remove("active");
+      successMsg.style.display = "none";
+    }
+  });
+}
+
+// ========= BELL → NOTIFICATION MODAL =========
+bellBtn.addEventListener("click", () => {
+  notifyModal.style.display = "flex";
+});
+
+// Close notification modal
+closeModalBtn.addEventListener("click", () => {
+  notifyModal.style.display = "none";
+});
+
+// Click outside closes notification
+window.addEventListener("click", (e) => {
+  if (e.target === notifyModal) notifyModal.style.display = "none";
+});
+
+// ========= CLOSE PROFILE MENU ON OUTSIDE =========
+window.addEventListener("click", (e) => {
+  if (!e.target.closest("header") && !e.target.closest(".dropdown-panel")) {
+    accountMenu.style.display = "none";
+  }
+});
+</script>
 
 </body>
 </html>
